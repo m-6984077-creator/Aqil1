@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BijakBelajar: AI Student Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-200">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-xl tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">BijakBelajar</span>
+                    <span class="text-xs block text-slate-500 font-medium">KOLEJ VOKASIONAL KULIM</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
+                    Mod Produktiviti Aktif
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6">
+        
+        <!-- MAIN APPLICATION HUB -->
+        <div class="space-y-6">
+            
+            <!-- HEADER HERO -->
+            <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-violet-900 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-y-1/4 translate-x-1/8">
+                    <i class="fa-solid fa-brain text-[200px]"></i>
+                </div>
+                <div class="max-w-2xl relative z-10">
+                    <span class="bg-indigo-500/30 text-indigo-200 text-xs font-semibold px-3 py-1.5 rounded-full border border-indigo-400/20">
+                        <i class="fa-solid fa-sparkles mr-1"></i> Dibantu oleh Gemini AI
+                    </span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold mt-3 tracking-tight">Kuasai Pengurusan Masa & Tugasan Kolej Anda</h1>
+                    <p class="text-indigo-200 mt-2 text-sm md:text-base leading-relaxed">
+                        Sistem pintar berkuasa AI untuk membantu anda mengurus tarikh akhir tugasan, menjana pelan tindakan belajar, dan mengekalkan fokus dengan teknik Pomodoro.
+                    </p>
+                </div>
+            </div>
+
+            <!-- WORKSPACE GRID -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- COL 1: TASK TRACKER (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- ADD TASK FORM -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                        <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                            <i class="fa-solid fa-calendar-plus text-indigo-600 mr-2"></i> Tambah Tugasan Baru
+                        </h2>
+                        <form id="task-form" onsubmit="addTask(event)" class="space-y-3">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nama Tugasan</label>
+                                    <input type="text" id="task-title" required placeholder="Contoh: Laporan Amali Kimia" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Kursus / Subjek</label>
+                                    <input type="text" id="task-course" required placeholder="Contoh: CHM301" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Tarikh Hantar</label>
+                                    <input type="date" id="task-date" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Tahap Keutamaan</label>
+                                    <select id="task-priority" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                        <option value="Tinggi">🔴 Tinggi</option>
+                                        <option value="Sederhana" selected>🟡 Sederhana</option>
+                                        <option value="Rendah">🟢 Rendah</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-end">
+                                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-semibold transition duration-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-plus mr-1.5"></i> Tambah
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- TASK LIST -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-lg font-bold text-slate-800 flex items-center">
+                                <i class="fa-solid fa-list-check text-indigo-600 mr-2"></i> Senarai Tugasan Aktif
+                            </h2>
+                            <span id="task-counter" class="bg-indigo-50 text-indigo-600 text-xs font-bold px-2.5 py-1 rounded-full">0 Tugasan</span>
+                        </div>
+                        
+                        <!-- Filter & Sorting -->
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button onclick="filterTasks('all')" id="filter-all" class="px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-600">Semua</button>
+                            <button onclick="filterTasks('Tinggi')" id="filter-high" class="px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">🔴 Tinggi</button>
+                            <button onclick="filterTasks('Sederhana')" id="filter-med" class="px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">🟡 Sederhana</button>
+                            <button onclick="filterTasks('Rendah')" id="filter-low" class="px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">🟢 Rendah</button>
+                        </div>
+
+                        <!-- Tasks Render Container -->
+                        <div id="tasks-container" class="space-y-3 max-h-[400px] overflow-y-auto pr-1">
+                            <!-- JS will populate tasks here -->
+                            <div class="text-center py-8 text-slate-400">
+                                <i class="fa-regular fa-clipboard text-4xl mb-2"></i>
+                                <p class="text-sm">Tiada tugasan aktif. Sila tambah tugasan baru di atas!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COL 2: AI STUDY ASSISTANT & POMODORO (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- POMODORO TIMER -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <h2 class="text-md font-bold text-slate-800 mb-3 flex items-center justify-center">
+                            <i class="fa-solid fa-stopwatch text-rose-500 mr-2"></i> Fokus
+                        </h2>
+                        
+                        <div class="bg-rose-50/50 rounded-2xl p-4 inline-block w-full">
+                            <div id="timer-display" class="text-4xl md:text-5xl font-extrabold text-rose-600 tracking-wider">25:00</div>
+                            <div id="timer-status" class="text-xs font-semibold text-rose-400 mt-1 uppercase tracking-widest">Sesi Fokus</div>
+                            
+                            <!-- Controls -->
+                            <div class="flex justify-center space-x-3 mt-4">
+                                <button id="timer-toggle-btn" onclick="toggleTimer()" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition">
+                                    Mula
+                                </button>
+                                <button onclick="resetTimer()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-1.5 rounded-lg text-sm font-semibold transition">
+                                    Set Semula
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI GEMINI ASSISTANT -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col h-[420px]">
+                        <div class="flex justify-between items-center mb-3">
+                            <h2 class="text-md font-bold text-slate-800 flex items-center">
+                                <i class="fa-solid fa-sparkles text-indigo-600 mr-2"></i> Pembantu Belajar AI Gemini
+                            </h2>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800">
+                                Aktif
+                            </span>
+                        </div>
+                        
+                        <!-- AI Config Input -->
+                        <div class="mb-2">
+                            <input type="password" id="custom-api-key" placeholder="API Key (Biarkan kosong untuk default)" class="w-full px-2.5 py-1.5 border border-slate-100 rounded-md text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Chat Output -->
+                        <div id="ai-chat-output" class="flex-grow overflow-y-auto p-3 bg-slate-50 rounded-xl space-y-3 mb-3 text-xs leading-relaxed max-h-[220px]">
+                            <div class="bg-indigo-50 text-indigo-900 p-2.5 rounded-lg border border-indigo-100">
+                                <strong>Gemini AI:</strong> Hai! Saya sedia membantu anda merancang tugasan. Klik butang <strong>"Pelan AI"</strong> pada mana-mana tugasan di sebelah kiri untuk menghasilkan strategi belajar langkah demi langkah secara automatik!
+                            </div>
+                        </div>
+
+                        <!-- Prompt Input -->
+                        <div class="flex gap-1.5 mt-auto">
+                            <input type="text" id="ai-prompt-input" placeholder="Tanya apa-apa kepada AI..." class="flex-grow px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                            <button onclick="askAI()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-100 py-6 px-4 text-center text-slate-500 text-sm mt-12">
+        <div class="max-w-7xl mx-auto space-y-2">
+            <p class="font-medium text-slate-700">BijakBelajar — AI Student Life & Productivity</p>
+            <p class="text-xs">Dibina sebagai tugasan amali kolej dengan integrasi kecerdasan buatan Gemini AI.</p>
+        </div>
+    </footer>
+
+    <!-- LOGIK JAVASCRIPT UTK APLIKASI -->
+    <script>
+        // Sediakan API Key Google secara default
+        const apiKey = "";
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'bijakbelajar-app';
+
+        // State Global Aplikasi
+        let tasks = [
+            { id: 1, title: 'Laporan Amali Kimia Organik', course: 'CHM301', date: '2026-06-25', priority: 'Tinggi', completed: false },
+            { id: 2, title: 'Kertas Kerja Pengenalan AI', course: 'CSC204', date: '2026-06-30', priority: 'Sederhana', completed: false }
+        ];
+        let currentFilter = 'all';
+
+        // 1. TASK LIST SYSTEM
+        function renderTasks() {
+            const container = document.getElementById('tasks-container');
+            const counter = document.getElementById('task-counter');
+            
+            // Tapis mengikut pilihan
+            let filtered = tasks;
+            if (currentFilter !== 'all') {
+                filtered = tasks.filter(t => t.priority === currentFilter);
+            }
+
+            // Kemas kini kaunter
+            const incompleteCount = tasks.filter(t => !t.completed).length;
+            counter.innerText = `${incompleteCount} Tugasan Aktif`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-slate-400">
+                        <i class="fa-regular fa-clipboard text-4xl mb-2"></i>
+                        <p class="text-sm">Tiada tugasan ditemui bagi kategori ini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(task => {
+                let priorityClass = '';
+                if (task.priority === 'Tinggi') priorityClass = 'bg-rose-50 border-rose-100 text-rose-700';
+                else if (task.priority === 'Sederhana') priorityClass = 'bg-amber-50 border-amber-100 text-amber-700';
+                else priorityClass = 'bg-emerald-50 border-emerald-100 text-emerald-700';
+
+                return `
+                    <div class="border border-slate-100 bg-white hover:border-indigo-100 p-4 rounded-xl flex justify-between items-start gap-4 transition duration-200 shadow-sm ${task.completed ? 'opacity-60' : ''}">
+                        <div class="flex items-start gap-3">
+                            <button onclick="toggleTaskCompletion(${task.id})" class="mt-1 text-slate-400 hover:text-indigo-600 transition">
+                                <i class="${task.completed ? 'fa-solid fa-circle-check text-indigo-600' : 'fa-regular fa-circle'} text-lg"></i>
+                            </button>
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-800 ${task.completed ? 'line-through' : ''}">${task.title}</h3>
+                                <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                                    <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-medium">${task.course}</span>
+                                    <span class="text-xs ${priorityClass} px-2 py-0.5 rounded-md font-medium">${task.priority}</span>
+                                    <span class="text-xs text-slate-400 flex items-center">
+                                        <i class="fa-solid fa-calendar-day mr-1"></i> ${formatDate(task.date)}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <button onclick="getAITaskBreakdown('${task.title}', '${task.course}')" class="text-indigo-600 hover:bg-indigo-50 px-2 py-1.5 rounded-lg text-xs font-semibold border border-indigo-100 transition flex items-center" title="Jana Pelan Tindakan AI">
+                                <i class="fa-solid fa-sparkles mr-1"></i> Pelan AI
+                            </button>
+                            <button onclick="deleteTask(${task.id})" class="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg transition" title="Padam Tugasan">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatDate(dateStr) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('ms-MY', options);
+        }
+
+        function addTask(event) {
+            event.preventDefault();
+            const title = document.getElementById('task-title').value;
+            const course = document.getElementById('task-course').value;
+            const date = document.getElementById('task-date').value;
+            const priority = document.getElementById('task-priority').value;
+
+            const newTask = {
+                id: Date.now(),
+                title,
+                course,
+                date,
+                priority,
+                completed: false
+            };
+
+            tasks.push(newTask);
+            document.getElementById('task-form').reset();
+            renderTasks();
+            appendChatMsg("BijakBelajar AI", `Tugasan baru <strong>"${title}"</strong> untuk subjek ${course} telah berjaya ditambah!`);
+        }
+
+        function toggleTaskCompletion(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                renderTasks();
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+        }
+
+        function filterTasks(priority) {
+            currentFilter = priority;
+            
+            // Kemas kini gaya butang filter
+            const filters = {
+                'all': 'filter-all',
+                'Tinggi': 'filter-high',
+                'Sederhana': 'filter-med',
+                'Rendah': 'filter-low'
+            };
+
+            Object.keys(filters).forEach(key => {
+                const btn = document.getElementById(filters[key]);
+                if (key === priority) {
+                    btn.className = "px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-600";
+                } else {
+                    btn.className = "px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100";
+                }
+            });
+
+            renderTasks();
+        }
+
+        // 2. POMODORO TIMER SYSTEM
+        let timerSeconds = 1500; // 25 Minit
+        let timerInterval = null;
+        let isRunning = false;
+        let activeSession = "fokus"; // fokus / rehat
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            document.getElementById('timer-display').innerText = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (isRunning) {
+                clearInterval(timerInterval);
+                isRunning = false;
+                btn.innerText = "Mula";
+                btn.className = "bg-rose-600 hover:bg-rose-700 text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition";
+            } else {
+                isRunning = true;
+                btn.innerText = "Berhenti";
+                btn.className = "bg-amber-600 hover:bg-amber-700 text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition";
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        handleTimerEnd();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            activeSession = "fokus";
+            timerSeconds = 1500;
+            document.getElementById('timer-status').innerText = "Sesi Fokus";
+            document.getElementById('timer-status').className = "text-xs font-semibold text-rose-400 mt-1 uppercase tracking-widest";
+            document.getElementById('timer-toggle-btn').innerText = "Mula";
+            document.getElementById('timer-toggle-btn').className = "bg-rose-600 hover:bg-rose-700 text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition";
+            updateTimerDisplay();
+        }
+
+        function handleTimerEnd() {
+            if (activeSession === "fokus") {
+                activeSession = "rehat";
+                timerSeconds = 300; // 5 minit rehat
+                document.getElementById('timer-status').innerText = "Masa Rehat";
+                document.getElementById('timer-status').className = "text-xs font-semibold text-emerald-500 mt-1 uppercase tracking-widest";
+                appendChatMsg("BijakBelajar AI", "Hebat! Sesi Fokus Pomodoro 25 minit tamat. Sila berehat selama 5 minit.");
+            } else {
+                activeSession = "fokus";
+                timerSeconds = 1500;
+                document.getElementById('timer-status').innerText = "Sesi Fokus";
+                document.getElementById('timer-status').className = "text-xs font-semibold text-rose-400 mt-1 uppercase tracking-widest";
+                appendChatMsg("BijakBelajar AI", "Masa rehat tamat! Mari fokus semula untuk satu pusingan Pomodoro.");
+            }
+            updateTimerDisplay();
+            toggleTimer(); // Sambung pemasa baru secara automatik
+        }
+
+        // 3. INTEGRASI GEMINI AI (STUDENT ASSISTANT)
+        function appendChatMsg(sender, text) {
+            const chatBox = document.getElementById('ai-chat-output');
+            const msgDiv = document.createElement('div');
+            
+            if (sender === "Anda") {
+                msgDiv.className = "bg-slate-200/60 p-2.5 rounded-lg border border-slate-200 self-end ml-4";
+                msgDiv.innerHTML = `<strong>Anda:</strong> ${text}`;
+            } else {
+                msgDiv.className = "bg-indigo-50 text-indigo-950 p-2.5 rounded-lg border border-indigo-100 mr-4";
+                msgDiv.innerHTML = `<strong>${sender}:</strong> ${text}`;
+            }
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        async function fetchGeminiAI(promptStr) {
+            const inputKey = document.getElementById('custom-api-key').value;
+            const activeKey = inputKey || apiKey;
+
+            const systemPrompt = "Anda adalah BijakBelajar AI, pembantu belajar pintar untuk pelajar kolej Malaysia. Jawab soalan secara terperinci, berikan sokongan moral, strategi pembelajaran, dan jadual belajar langkah-demi-langkah dengan gaya penulisan mesra, bersemangat dan berfokus kepada pelajar. Jawab dalam Bahasa Melayu.";
+            
+            const payload = {
+                contents: [{ parts: [{ text: promptStr }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${activeKey}`;
+
+            // Panggilan API dengan Pengendalian Eksponen Retries
+            let retries = 5;
+            let delay = 1000;
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        return result.candidates?.[0]?.content?.parts?.[0]?.text || "Maaf, jawapan tidak dapat dijana.";
+                    }
+                } catch (err) {
+                    // Teruskan retry jika ralat
+                }
+                await new Promise(res => setTimeout(res, delay));
+                delay *= 2;
+            }
+
+            // Fallback response jika API Key tidak aktif / Ralat
+            return `[Demo Mode / API Ralat] Cadangan Langkah Belajar:\n1. Pecahkan tugasan mengikut fasa (Penyelidikan -> Rangka -> Deraf).\n2. Guna teknik Pomodoro untuk draf pertama.\n3. Rujuk rakan sekuliah untuk semakan ralat.\n\n*(Nota: Sila pastikan anda mempunyai sambungan internet atau masukkan API key peribadi untuk respons AI langsung yang lebih mantap!)*`;
+        }
+
+        // Tanya soalan bebas ke AI
+        async function askAI() {
+            const promptInput = document.getElementById('ai-prompt-input');
+            const prompt = promptInput.value.trim();
+            if (!prompt) return;
+
+            appendChatMsg("Anda", prompt);
+            promptInput.value = "";
+            
+            // Letakkan status memuatkan
+            appendChatMsg("Gemini AI", "Sedang memikirkan pelan belajar terbaik...");
+
+            try {
+                const response = await fetchGeminiAI(prompt);
+                
+                // Padam baris memuatkan terakhir
+                const chatBox = document.getElementById('ai-chat-output');
+                if (chatBox.children.length > 0) {
+                    chatBox.removeChild(chatBox.lastChild);
+                }
+
+                // Masukkan jawapan sebenar
+                const formattedRes = response.replace(/\n/g, '<br>');
+                appendChatMsg("Gemini AI", formattedRes);
+            } catch (e) {
+                appendChatMsg("Gemini AI", "Terdapat gangguan dalam sambungan API. Sila cuba lagi sebentar.");
+            }
+        }
+
+        // Fungsi Automatik: Jana pecahan tugasan langkah demi langkah mengikut subjek
+        async function getAITaskBreakdown(taskTitle, taskCourse) {
+            const prompt = `Berikan saya pelan tindakan belajar langkah demi langkah (study plan breakdown) yang ringkas untuk menyiapkan tugasan kolej ini: "${taskTitle}" bagi kursus "${taskCourse}". Berikan tarikh sasaran imaginatif yang realistik bermula hari ini.`;
+            
+            appendChatMsg("Anda", `Jana Pelan AI untuk "${taskTitle}"`);
+            appendChatMsg("Gemini AI", `Sedang menjana pelan tindakan belajar pintar untuk subjek ${taskCourse}...`);
+
+            try {
+                const response = await fetchGeminiAI(prompt);
+                
+                // Padam mesej memuatkan terakhir
+                const chatBox = document.getElementById('ai-chat-output');
+                if (chatBox.children.length > 0) {
+                    chatBox.removeChild(chatBox.lastChild);
+                }
+
+                const formattedRes = response.replace(/\n/g, '<br>');
+                appendChatMsg("Gemini AI", `<strong>Pelan Tindakan AI bagi "${taskTitle}":</strong><br><br>${formattedRes}`);
+            } catch (e) {
+                appendChatMsg("Gemini AI", "Ralat dalam memproses permintaan. Sila cuba lagi.");
+            }
+        }
+
+        // Mulakan App pada permulaan
+        window.onload = function() {
+            renderTasks();
+            updateTimerDisplay();
+        }
+    </script>
+</body>
+</html>
